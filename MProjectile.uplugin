@@ -1,0 +1,38 @@
+﻿{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "MProjectile",
+	"Description": "Plugin containing implementations for hitscan projectiles and actor-based continuous projectiles.",
+	"Category": "Other",
+	"CreatedBy": "Miknios",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "MProjectile",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "MProjectileEditor",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "MUtility",
+			"Enabled": true
+		},
+		{
+			"Name": "MTeam",
+			"Enabled": true
+		}
+	]
+}
