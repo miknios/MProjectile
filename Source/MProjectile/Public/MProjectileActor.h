@@ -79,9 +79,6 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void ParryProjectile(AActor* ParryInstigator, float SpeedMultiplier = 1.0f);
 	
-	UFUNCTION(BlueprintCallable)
-	FName GetAssignedTeamName() const;
-
 	const FMProjectileConfig& GetProjectileConfig() const;
 
 protected:

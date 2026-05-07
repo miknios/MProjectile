@@ -33,6 +33,14 @@
 		{
 			"Name": "MTeam",
 			"Enabled": true
+		},
+		{
+			"Name": "MDamage",
+			"Enabled": true
+		},
+		{
+			"Name": "Niagara",
+			"Enabled": true
 		}
 	]
 }

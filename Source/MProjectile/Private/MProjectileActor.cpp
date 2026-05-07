@@ -312,7 +312,7 @@ void AMProjectileActor::ParryProjectile(AActor* ParryInstigator, float SpeedMult
 		ProjectileMovementComponent->TargetCollisionQueryParams.ClearIgnoredSourceObjects();
 		ProjectileMovementComponent->TargetCollisionQueryParams.AddIgnoredActor(ParryInstigator);
 		ProjectileMovementComponent->TargetCollisionQueryParams.AddIgnoredActor(this);
-		
+
 		if (IsValid(OwnerPrevious))
 		{
 			ProjectileMovementComponent->bIsHomingProjectile = true;
@@ -333,16 +333,6 @@ void AMProjectileActor::ParryProjectile(AActor* ParryInstigator, float SpeedMult
 	bProjectileDestroyed = false;
 
 	OnProjectileParried(ParryInstigator);
-}
-
-FName AMProjectileActor::GetAssignedTeamName() const
-{
-	if (!IsValid(TeamComponent))
-	{
-		return FName();
-	}
-
-	return TeamComponent->GetAssignedTeam();
 }
 
 const FMProjectileConfig& AMProjectileActor::GetProjectileConfig() const
@@ -400,18 +390,18 @@ void AMProjectileActor::OnProjectileStop(const FHitResult& ImpactResult)
 
 void AMProjectileActor::MatchTeamToOwner()
 {
-	const FName TeamName = [this]() -> FName
+	const UMTeamDefinitionAsset* TeamDef = [this]() -> UMTeamDefinitionAsset*
 	{
 		const AActor* OwnerActor = GetOwner();
 		if (!IsValid(OwnerActor))
 		{
-			return NAME_None;
+			return nullptr;
 		}
 
 		UMTeamComponent* OwnerTeamComponent = OwnerActor->FindComponentByClass<UMTeamComponent>();
 		if (!IsValid(OwnerTeamComponent))
 		{
-			return NAME_None;
+			return nullptr;
 		}
 
 		return OwnerTeamComponent->GetAssignedTeam();
@@ -419,6 +409,6 @@ void AMProjectileActor::MatchTeamToOwner()
 
 	if (ensureAlways(TeamComponent != nullptr))
 	{
-		TeamComponent->SetTeam(TeamName);
+		TeamComponent->SetTeam(TeamDef);
 	}
 }

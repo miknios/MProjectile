@@ -101,9 +101,9 @@ struct FMProjectileHitscanHitResult
 
 	// Hit Result of hitscan sweep
 	UPROPERTY(BlueprintReadOnly)
-	FHitResult HitResult;
+	FHitResult HitResult = FHitResult();
 
 	// Rotation of the collision shape that was sweeped for detecting hitscan hit
 	UPROPERTY(BlueprintReadOnly)
-	FQuat SweepShapeRot;
+	FQuat SweepShapeRot = FQuat::Identity;
 };
